@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Lost and Found</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Admin Dashboard</h1>
+</header>
+
+<nav>
+
+    <ul>
+        <li><a th:href="@{/admin/dashboard}">Dashboard</a></li>
+        <li><a th:href="@{/admin/items}">Manage Items</a></li>
+        <li><a th:href="@{/admin/users}">Manage Users</a></li>
+        <li><a th:href="@{/admin/categories}">Manage Categories</a></li>
+        <li><a th:href="@{/admin/reports}">Reports</a></li>
+        <li><a th:href="@{/items/browse}">Browse Items</a></li>
+        <li><a th:href="@{/logout}">Logout</a></li>
+    </ul>
+
+</nav>
+
+<div class="container">
+
+    <h2>System Statistics</h2>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3 th:text="${totalItems}"></h3>
+            <p>Total Items</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 th:text="${totalUsers}"></h3>
+            <p>Total Users</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 th:text="${categories.size()}"></h3>
+            <p>Categories</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Recent Items</h2>
+
+        <table>
+
+            <thead>
+
+            <tr>
+                <th>Item Name</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Reported By</th>
+                <th>Date</th>
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each="item : ${recentItems}">
+                <td th:text="${item.itemName}"></td>
+                <td th:text="${item.category.categoryName}"></td>
+                <td th:text="${item.status}"></td>
+                <td th:text="${item.user.username}"></td>
+                <td th:text="${item.dateReported}"></td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Municipality Lost and Found System</p>
+</footer>
+
+</body>
+</html>

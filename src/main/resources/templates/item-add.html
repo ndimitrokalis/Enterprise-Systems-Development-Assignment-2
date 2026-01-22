@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Item - Lost and Found</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Report Lost or Found Item</h1>
+</header>
+
+<nav>
+
+    <ul>
+        <li><a th:href="@{/items/browse}">Browse Items</a></li>
+        <li><a th:href="@{/items/add}">Report Item</a></li>
+        <li><a th:href="@{/items/my-items}">My Items</a></li>
+        <li th:if="${session.role == 'ADMIN'}"><a th:href="@{/admin/dashboard}">Admin Panel</a></li>
+        <li><a th:href="@{/logout}">Logout</a></li>
+    </ul>
+
+</nav>
+
+<div class="small-container">
+
+    <div class="card">
+
+        <h2>Report Item</h2>
+
+        <div th:if="${error}" class="message error" th:text="${error}"></div>
+
+        <form th:action="@{/items/add}" method="post" enctype="multipart/form-data">
+            <label for="itemName">Item Name:</label>
+            <input type="text" id="itemName" name="itemName" required autofocus>
+
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" required></textarea>
+
+            <label for="status">Status:</label>
+            <select id="status" name="status" required>
+                <option value="LOST">Lost</option>
+                <option value="FOUND">Found</option>
+            </select>
+
+            <label for="categoryId">Category:</label>
+            <select id="categoryId" name="categoryId" required>
+                <option value="">Select Category</option>
+                <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.categoryName}"></option>
+            </select>
+
+            <label for="dateReported">Date Lost/Found:</label>
+            <input type="date" id="dateReported" name="dateReported" required>
+
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location" required>
+
+            <label for="contactInfo">Contact Information:</label>
+            <input type="text" id="contactInfo" name="contactInfo" required>
+
+            <label for="image">Upload Image (Optional):</label>
+            <input type="file" id="image" name="image" accept="image/*">
+
+            <div class="button-group">
+                <button type="submit">Submit Report</button>
+                <a th:href="@{/items/browse}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Municipality Lost and Found System</p>
+</footer>
+
+</body>
+</html>

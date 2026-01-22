@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Lost and Found</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Municipality Lost and Found System</h1>
+</header>
+
+<div class="small-container">
+
+    <div class="card">
+
+        <h2>Login</h2>
+
+        <div th:if="${message}" class="message success" th:text="${message}"></div>
+        <div th:if="${error}" class="message error" th:text="${error}"></div>
+
+        <form th:action="@{/login}" method="post">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required autofocus>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="text-center mt-20">
+            Don't have an account? <a th:href="@{/register}">Register here</a>
+        </p>
+
+        <p class="text-center">
+            <a th:href="@{/}">Back to Home</a>
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Municipality Lost and Found System</p>
+</footer>
+
+</body>
+</html>

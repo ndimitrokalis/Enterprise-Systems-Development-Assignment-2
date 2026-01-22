@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Lost and Found</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>System Reports and Analytics</h1>
+</header>
+
+<nav>
+
+    <ul>
+        <li><a th:href="@{/admin/dashboard}">Dashboard</a></li>
+        <li><a th:href="@{/admin/items}">Manage Items</a></li>
+        <li><a th:href="@{/admin/users}">Manage Users</a></li>
+        <li><a th:href="@{/admin/categories}">Manage Categories</a></li>
+        <li><a th:href="@{/admin/reports}">Reports</a></li>
+        <li><a th:href="@{/items/browse}">Browse Items</a></li>
+        <li><a th:href="@{/logout}">Logout</a></li>
+    </ul>
+
+</nav>
+
+<div class="container">
+
+    <h2>System Statistics</h2>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3 th:text="${totalItems}"></h3>
+            <p>Total Items</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 th:text="${lostItemsCount}"></h3>
+            <p>Lost Items</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 th:text="${foundItemsCount}"></h3>
+            <p>Found Items</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 th:text="${totalUsers}"></h3>
+            <p>Active Users</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Export Reports</h2>
+        <p>Generate and export system reports in various formats.</p>
+
+        <div class="button-group">
+            <button class="btn">Export to PDF</button>
+            <button class="btn btn-secondary">Export to Excel</button>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Municipality Lost and Found System</p>
+</footer>
+
+</body>
+</html>

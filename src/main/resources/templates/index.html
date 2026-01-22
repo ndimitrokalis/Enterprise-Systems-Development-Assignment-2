@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost and Found - Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Municipality Lost and Found System</h1>
+</header>
+
+<div class="small-container">
+
+    <div class="card">
+
+        <h2>Welcome to Lost and Found</h2>
+        <p>Help reunite lost items with their owners. Report lost or found items and search our database.</p>
+
+        <div class="button-group mt-20">
+            <a th:href="@{/login}" class="btn">Login</a>
+            <a th:href="@{/register}" class="btn btn-success">Register</a>
+            <a th:href="@{/items/browse}" class="btn btn-secondary">Browse Items</a>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>How it Works</h2>
+
+        <ul>
+            <li>Register for a free account</li>
+            <li>Report lost or found items</li>
+            <li>Search and filter items by category, location, or date</li>
+            <li>Discuss with other users about items</li>
+            <li>Help reunite items with their owners</li>
+        </ul>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Municipality Lost and Found System. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

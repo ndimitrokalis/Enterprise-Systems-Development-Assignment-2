@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Details - Lost and Found</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Item Details</h1>
+</header>
+
+<nav>
+
+    <ul>
+        <li><a th:href="@{/items/browse}">Browse Items</a></li>
+        <li><a th:href="@{/items/add}">Report Item</a></li>
+        <li><a th:href="@{/items/my-items}">My Items</a></li>
+        <li th:if="${session.role == 'ADMIN'}"><a th:href="@{/admin/dashboard}">Admin Panel</a></li>
+        <li><a th:href="@{/logout}">Logout</a></li>
+    </ul>
+
+</nav>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="flex-space-between">
+
+            <h2 th:text="${item.itemName}"></h2>
+
+            <div>
+                <span class="item-status" th:classappend="${item.status == 'LOST'} ? 'status-lost' : 'status-found'" th:text="${item.status}"></span>
+                <span th:if="${item.resolved}" class="item-status status-resolved">Resolved</span>
+            </div>
+
+        </div>
+
+        <div class="item-details-container">
+
+            <div th:if="${item.imagePath != null}" class="item-image-section">
+                <img th:src="@{'/images/' + ${item.imagePath}}" alt="Item Image" class="item-image">
+            </div>
+
+            <div class="item-info-section">
+                <p><strong>Category:</strong> <span th:text="${item.category.categoryName}"></span></p>
+                <p><strong>Date Reported:</strong> <span th:text="${item.dateReported}"></span></p>
+                <p><strong>Location:</strong> <span th:text="${item.location}"></span></p>
+                <p><strong>Contact:</strong> <span th:text="${item.contactInfo}"></span></p>
+                <p><strong>Reported By:</strong> <span th:text="${item.user.fullName}"></span></p>
+
+                <h3>Description:</h3>
+                <p th:text="${item.description}"></p>
+            </div>
+
+        </div>
+
+        <div class="button-group mt-20" th:if="${session.user.id == item.user.id or session.role == 'ADMIN'}">
+
+            <a th:href="@{/items/edit(id=${item.id})}" class="btn">Edit</a>
+
+            <form th:action="@{/items/delete}" method="post" style="display: inline;">
+                <input type="hidden" name="itemId" th:value="${item.id}">
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="discussion-section">
+
+        <h3>Discussion</h3>
+
+        <div th:if="${#lists.isEmpty(discussions)}" class="message info">
+            No comments yet. Be the first to comment!
+        </div>
+
+        <div th:each="disc : ${discussions}" class="discussion-message">
+            <div class="author" th:text="${disc.user.username}"></div>
+            <div class="time" th:text="${#temporals.format(disc.postedAt, 'dd-MM-yyyy HH:mm')}"></div>
+            <div class="content" th:text="${disc.message}"></div>
+        </div>
+
+        <form th:action="@{/discussion/add}" method="post" class="mt-20">
+            <input type="hidden" name="itemId" th:value="${item.id}">
+            <label for="message">Add Comment:</label>
+            <textarea id="message" name="message" required></textarea>
+            <button type="submit">Post Comment</button>
+        </form>
+
+    </div>
+
+    <div class="mt-20">
+        <a th:href="@{/items/browse}" class="btn btn-secondary">Back to Browse</a>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Municipality Lost and Found System</p>
+</footer>
+
+</body>
+</html>

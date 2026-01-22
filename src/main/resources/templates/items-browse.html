@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Items - Lost and Found</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Lost and Found Items</h1>
+</header>
+
+<nav>
+
+    <ul>
+        <li><a th:href="@{/items/browse}">Browse Items</a></li>
+        <li><a th:href="@{/items/add}">Report Item</a></li>
+        <li><a th:href="@{/items/my-items}">My Items</a></li>
+        <li th:if="${session.role == 'ADMIN'}"><a th:href="@{/admin/dashboard}">Admin Panel</a></li>
+        <li><a th:href="@{/logout}">Logout</a></li>
+    </ul>
+
+</nav>
+
+<div class="container">
+
+    <div th:if="${message}" class="message success" th:text="${message}"></div>
+
+    <div class="search-form">
+
+        <h3>Search Items</h3>
+
+        <form th:action="@{/items/search}" method="post">
+            <label for="categoryId">Category:</label>
+            <select id="categoryId" name="categoryId">
+                <option value="">All Categories</option>
+                <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.categoryName}"></option>
+            </select>
+
+            <label for="status">Status:</label>
+            <select id="status" name="status">
+                <option value="">All</option>
+                <option value="LOST">Lost</option>
+                <option value="FOUND">Found</option>
+            </select>
+
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location" placeholder="Search by location">
+
+            <label for="startDate">From Date:</label>
+            <input type="date" id="startDate" name="startDate">
+
+            <label for="endDate">To Date:</label>
+            <input type="date" id="endDate" name="endDate">
+
+            <button type="submit">Search</button>
+        </form>
+
+    </div>
+
+    <div th:if="${#lists.isEmpty(items)}" class="message info">
+        No items found. Be the first to report an item!
+    </div>
+
+    <div th:unless="${#lists.isEmpty(items)}" class="item-grid">
+
+        <div th:each="item : ${items}" class="item-card">
+            <h3 th:text="${item.itemName}"></h3>
+            <p><strong>Category:</strong> <span th:text="${item.category.categoryName}"></span></p>
+            <p><strong>Location:</strong> <span th:text="${item.location}"></span></p>
+            <p><strong>Date:</strong> <span th:text="${item.dateReported}"></span></p>
+            <p th:text="${item.description}"></p>
+            <span class="item-status" th:classappend="${item.status == 'LOST'} ? 'status-lost' : 'status-found'" th:text="${item.status}"></span>
+            <span th:if="${item.resolved}" class="item-status status-resolved">Resolved</span>
+            <div class="mt-20">
+                <a th:href="@{/items/view(id=${item.id})}" class="btn btn-small">View Details</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Municipality Lost and Found System</p>
+</footer>
+
+</body>
+</html>
